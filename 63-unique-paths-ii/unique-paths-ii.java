@@ -23,8 +23,29 @@ class Solution {
         int n=obstacleGrid.length;
         int m=obstacleGrid[0].length;
         int dp[][]=new int[n+1][m+1];
+        // for(int x=0;x<=n;x++)
+        //     Arrays.fill(dp[x],-1);
+        // return unique(obstacleGrid,dp,0,0,n,m);
+
+        if(obstacleGrid[n-1][m-1]==1)
+            return 0;
         for(int x=0;x<=n;x++)
-            Arrays.fill(dp[x],-1);
-        return unique(obstacleGrid,dp,0,0,n,m);
+            dp[x][m]=0;
+        Arrays.fill(dp[n],0);
+        dp[n-1][m-1]=1;
+
+        for(int x=n-1;x>=0;x--)
+        {
+            for(int y=m-1;y>=0;y--)
+            {
+                if(obstacleGrid[x][y]==1)
+                    dp[x][y]=0;
+                else if(x==n-1 && y==m-1)
+                    continue;
+                else
+                    dp[x][y]=dp[x+1][y]+dp[x][y+1];
+            }
+        }
+        return dp[0][0];
     }
 }
