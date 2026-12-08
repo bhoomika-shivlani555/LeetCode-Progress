@@ -4,9 +4,9 @@ class Solution {
         if(st==s.length()||end==s.length()+1)
             return false;
         int num=Integer.parseInt(s.substring(st,end));
-        if(num==0 || num>26)
+        if(num>26)
             return false;
-        if(end-st==2 && s.charAt(st)=='0')
+        if(s.charAt(st)=='0')
             return false;
         return true;
     }
